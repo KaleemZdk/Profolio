@@ -58,6 +58,10 @@ If you host the site at another address, update those URLs — LinkedIn and What
 - Animated hero showing how the AI Lead Responder handles a lead (respects reduced-motion settings)
 - AI Lead Responder first, then Classroom Checker, KaleemGPT and a Cinephile case study
 - Project detail dialogs, tool-stack filters, accessible mobile menu
+- Motion: the hero chat plays message by message over a moving workflow network, each service has its own animated graphic,
+  and the process line draws itself. It stops off screen, has a "Pause motion" button, and respects reduced-motion settings.
+- "Follow one lead" section: visitors pick a sample lead and watch it get scored HOT, WARM or COLD.
+  Edit the samples in `LEADS` inside the `MOTION` block of the script.
 - Photo slot with "Available for new projects" badge (shows an example lead chat until `PHOTO` is set)
 - Services grouped by outcome: "Win more customers" and "Save hours every week"
 - "How I work" section: a layered diagram (your tools → automations → AI agents → optional app),

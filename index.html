@@ -763,6 +763,145 @@
     .hc-alert small{font-size:11px}
     .project-grid.three + .featured{margin-top:17px;margin-bottom:0}
     @media(max-width:600px){.about-photo.hero-photo:has(.hero-chat){width:min(100%,330px);aspect-ratio:auto}.hero-chat{position:relative;inset:auto}.hc-alert{margin-top:4px}}
+
+    /* ===== Motion & graphics ===== */
+    .hero-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .hero-pulses{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .hero-pulses i{position:absolute;left:-26px;top:-1.5px;width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(200,255,77,0),#c8ff4d);transform-origin:100% 50%}
+    .hero .photo-badge{backdrop-filter:none;background:#0b3c2b}
+    .hero h1 .w{display:inline-block;animation:word-up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+    @keyframes word-up{from{opacity:.45;transform:translateY(.4em)}to{opacity:1;transform:none}} /* never fully hidden */
+    .motion-toggle{position:absolute;right:20px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 13px;border:1px solid var(--border-strong);border-radius:999px;background:rgba(9,54,39,.8);color:#cfe9dc;font:600 12px var(--font-body)}
+    .motion-toggle:hover{border-color:var(--green)}
+    .motion-toggle svg{width:12px;height:12px;fill:currentColor}
+    /* hero chat plays message by message; every message keeps its space so nothing jumps */
+    .hc-msg,.hc-alert{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+    .hc-msg.wait{opacity:0;transform:translateY(10px) scale(.97)}
+    .hc-alert.wait{opacity:0;transform:translateY(16px) scale(.94)}
+    .hc-msg.out,.lj-out{position:relative}
+    .is-typing{color:transparent!important}
+    .is-typing:after{content:'';position:absolute;left:14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#0b6b45;animation:dots 1s infinite}
+    @keyframes dots{0%,100%{box-shadow:11px 0 0 rgba(11,107,69,.35),22px 0 0 rgba(11,107,69,.35);background:#0b6b45}33%{box-shadow:11px 0 0 #0b6b45,22px 0 0 rgba(11,107,69,.35);background:rgba(11,107,69,.35)}66%{box-shadow:11px 0 0 rgba(11,107,69,.35),22px 0 0 #0b6b45;background:rgba(11,107,69,.35)}}
+
+    /* lead journey */
+    .lj-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+    .lj-pick>span{color:#a3cdba;font-size:14px;margin-right:4px}
+    .lj-chip{min-height:42px;padding:9px 17px;border-radius:999px;border:1px solid var(--border-strong);background:transparent;color:#cfe9dc;font:700 13px var(--font-body);transition:background .2s,border-color .2s,color .2s}
+    .lj-chip:hover{border-color:var(--green)}
+    .lj-chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#06351f}
+    .lj-board{border:1px solid rgba(60,242,166,.28);border-radius:16px;background:radial-gradient(ellipse at 50% 0,rgba(60,242,166,.1),transparent 60%),#0c4733;padding:34px 28px 28px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+    .lj-track{position:relative;margin:0 0 30px}
+    .lj-rail{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+    .lj-track:before,.lj-fill{content:'';position:absolute;left:10%;right:10%;top:27px;height:2px;background:rgba(150,255,205,.18)}
+    .lj-fill{background:linear-gradient(90deg,var(--green),var(--lime));transform-origin:left;transform:scaleX(calc(var(--s,4)/4));transition:transform .7s ease-in-out}
+    .lj-packet{position:absolute;top:21px;left:calc(10% + var(--s,4)*20%);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(200,255,77,.18),0 0 24px rgba(200,255,77,.75);transition:left .7s ease-in-out;z-index:1}
+    .lj-node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;color:#9dc5b3;font-size:13px;font-weight:600;text-align:center;transition:color .3s}
+    .lj-node i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;border:1px solid var(--border-strong);background:#0b3f2d;color:#8fc4ab;transition:border-color .35s,background .35s,color .35s,transform .35s,box-shadow .35s}
+    .lj-node svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .lj-node.on{color:#eafff4}
+    .lj-node.on i{border-color:var(--green);background:#12694a;color:var(--lime)}
+    .lj-node.now i{transform:scale(1.1);box-shadow:0 0 0 6px rgba(60,242,166,.12),0 0 34px rgba(60,242,166,.38)}
+    .lj-node.skip{color:#9dc5b3}
+    .lj-node.skip i{border-style:dashed}
+    .lj-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .lj-panel{min-width:0;padding:20px;border:1px solid var(--border);border-radius:12px;background:#0a3b2a;transition:border-color .35s}
+    .lj-panel.now{border-color:rgba(60,242,166,.55)}
+    .lj-panel h3{margin:0 0 15px;font:600 15px var(--font-head);color:#eafff4}
+    .lj-chat{display:flex;flex-direction:column;gap:9px;min-height:172px;font-size:14px;line-height:1.5}
+    .lj-chat p{margin:0;max-width:90%;padding:9px 13px;border-radius:12px;transition:opacity .3s,transform .3s}
+    .lj-in{align-self:flex-start;background:#135a41;color:#e9fbf2;border-bottom-left-radius:3px!important}
+    .lj-out{align-self:flex-end;background:#c9f7de;color:#07331f;border-bottom-right-radius:3px!important}
+    .lj-rest{opacity:0}
+    .lj-fields{margin:0 0 17px;display:grid;gap:0}
+    .lj-fields div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .lj-fields dt{color:#9dc5b3}
+    .lj-fields dd{margin:0;color:#eafff4;font-weight:600;text-align:right;transition:opacity .3s,transform .3s}
+    .lj-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .lj-meter span{padding:7px 0;border-radius:7px;background:rgba(150,255,205,.08);color:#9dc5b3;font-size:12px;font-weight:700;text-align:center;transition:background .35s,color .35s,transform .35s}
+    .lj-meter .hit{transform:scale(1.05)}
+    .lj-meter .hit[data-k="cold"]{background:#a9d8ff;color:#08293f}
+    .lj-meter .hit[data-k="warm"]{background:#ffc93c;color:#2c2100}
+    .lj-meter .hit[data-k="hot"]{background:#ff7a59;color:#2d0b02}
+    .lj-why{margin:11px 0 0;min-height:21px;font-size:13px;color:#a3cdba;transition:opacity .3s}
+    .lj-sheet{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;background:#f6fbf8;color:#16382a;border-radius:8px;overflow:hidden}
+    .lj-sheet th{background:#1d8a5c;color:#fff;font-weight:700;text-align:left;padding:7px 9px}
+    .lj-sheet td{padding:8px 9px;border-top:1px solid #d5e6dd;overflow-wrap:anywhere}
+    .lj-sheet .lj-row td{font-weight:700;background:#d9f8e7}
+    .lj-row td{transition:opacity .35s,background .8s}
+    .lj-note{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:#0f5a41;color:#d9f1e6;font-size:13px;line-height:1.45;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.25)}
+    .lj-note strong{display:block;font-size:14px}
+    .lj-note svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .lj-note.hot{background:#ffc93c;color:#2c2100}
+    .lj-note.hot.ring svg{animation:ring .7s ease 2;transform-origin:50% 10%}
+    @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-6deg)}}
+    .lj-off{opacity:0!important;transform:translateY(8px)}
+    .lj-row.lj-off{transform:none}.lj-row.lj-off td{opacity:0;background:#fff}
+    .lj-row.lj-off{opacity:1!important}
+    .lj-foot{margin:18px 0 0;color:#a3cdba;font-size:13px}
+
+    /* service graphics: the resting style of every shape is its finished state */
+    .svc-scene{display:block;width:100%;height:auto;margin:22px 0 -6px;border-radius:10px;background:#0a3b2a}
+    .svc-scene .ln{fill:none;stroke:rgba(150,255,205,.28);stroke-width:2}
+    .svc-scene .nd{fill:#0f5a41;stroke:rgba(150,255,205,.38);stroke-width:1.5}
+    .svc-scene .ic{fill:none;stroke:#d5f3e4;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .svc-scene .pk{fill:var(--lime)}
+    .svc-scene g,.svc-scene rect,.svc-scene circle,.svc-scene path{transform-box:fill-box;transform-origin:center}
+    .svc-scene text{font:700 13px var(--font-body)}
+    .sc1 .b1{animation:pop1 8s infinite}.sc1 .b2{animation:pop2 8s infinite}.sc1 .b3{animation:pop3 8s infinite}.sc1 .b4{animation:pop4 8s infinite}
+    @keyframes pop1{0%{opacity:0;transform:translateY(8px)}5%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+    @keyframes pop2{0%,16%{opacity:0;transform:translateY(8px)}21%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+    @keyframes pop3{0%,34%{opacity:0;transform:translateY(8px)}39%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+    @keyframes pop4{0%,52%{opacity:0;transform:scale(.8)}58%{transform:scale(1.06)}61%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
+    .sc2 .scan{animation:scan 5s ease-in-out infinite}
+    @keyframes scan{0%{transform:translateY(-34px);opacity:0}8%{opacity:1}42%{transform:translateY(34px);opacity:1}50%,100%{transform:translateY(34px);opacity:0}}
+    .sc2 .hit{animation:hit 5s infinite}
+    @keyframes hit{0%,24%{fill:rgba(150,255,205,.3)}30%,94%{fill:#c8ff4d}100%{fill:rgba(150,255,205,.3)}}
+    .sc2 .ans{animation:pop3 5s infinite}
+    .sc4 .bar{transform-box:view-box;transform-origin:50px 52px;animation:fillbar 7s ease-in-out infinite}
+    @keyframes fillbar{0%,4%{transform:scaleX(0)}60%,94%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+    .sc4 .st{fill:#12694a;stroke:var(--green);animation:lit 7s infinite}
+    .sc4 .s2{animation-name:lit2}.sc4 .s3{animation-name:lit3}.sc4 .s4{animation-name:lit4}
+    @keyframes lit{0%{fill:#0f5a41;stroke:rgba(150,255,205,.38)}4%,96%{fill:#12694a;stroke:#3CF2A6}}
+    @keyframes lit2{0%,20%{fill:#0f5a41;stroke:rgba(150,255,205,.38)}26%,96%{fill:#12694a;stroke:#3CF2A6}}
+    @keyframes lit3{0%,38%{fill:#0f5a41;stroke:rgba(150,255,205,.38)}44%,96%{fill:#12694a;stroke:#3CF2A6}}
+    @keyframes lit4{0%,57%{fill:#0f5a41;stroke:rgba(150,255,205,.38)}63%,96%{fill:#12694a;stroke:#3CF2A6}}
+    .sc4 .live{animation:live4 7s infinite}
+    @keyframes live4{0%,62%{opacity:0}67%,94%{opacity:1}100%{opacity:0}}
+    .svc-scene.idle *{animation-play-state:paused}
+
+    /* light that follows the cursor on cards */
+    .glow{--mx:50%;--my:50%}
+    .glow:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(60,242,166,.14),transparent 70%)}
+    @media(hover:hover){.glow:hover:after{opacity:1}}
+    .service-card,.trust-card,.stack-card{position:relative}
+
+    /* "how I work" builds from the bottom up; the process line draws itself */
+    .layers.in-view .layer{animation:stack-in .6s cubic-bezier(.2,.8,.2,1) both}
+    .layers.in-view .layer-base{animation-delay:.1s}.layers.in-view .layer-auto{animation-delay:.32s}.layers.in-view .layer-ai{animation-delay:.54s}.layers.in-view .layer-app{animation-delay:.76s}
+    @keyframes stack-in{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+    .step:after{content:'';position:absolute;left:0;right:-15px;top:-1px;height:1px;background:linear-gradient(90deg,var(--green),var(--lime));transform:scaleX(0);transform-origin:left;transition:transform .7s ease calc(var(--n,0)*.35s + .2s)}
+    .step:last-child:after{right:0}
+    .step.in-view:after{transform:none}
+    .step.in-view:before{animation:dot-in .5s ease calc(var(--n,0)*.35s + .1s) both}
+    @keyframes dot-in{from{transform:scale(0)}60%{transform:scale(1.9)}to{transform:none}}
+    .contact-frame:before{animation:ripple 5s ease-out infinite}
+    @keyframes ripple{0%{box-shadow:0 0 0 0 rgba(60,242,166,.07),0 0 0 0 rgba(60,242,166,.05)}100%{box-shadow:0 0 0 70px rgba(60,242,166,0),0 0 0 140px rgba(60,242,166,0)}}
+
+    .motion-off *,.motion-off *:before,.motion-off *:after{animation:none!important}
+    .motion-off .pk{visibility:hidden}
+    @media(max-width:900px){.lj-panels{grid-template-columns:1fr}.lj-chat{min-height:124px}}
+    @media(max-width:600px){
+      .lj-board{padding:24px 14px 14px}.lj-panel{padding:17px 15px}
+      .lj-node{font-size:12px;gap:8px}.lj-node i{width:46px;height:46px;border-radius:13px}.lj-node svg{width:20px;height:20px}
+      .lj-track:before,.lj-fill{top:22px}.lj-packet{top:16px}
+      .lj-pick>span{width:100%}
+      .lj-chat{min-height:192px}.lj-sheet td{height:52px}
+      .motion-toggle{right:18px;bottom:12px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero h1 .w,.svc-scene *,.layers.in-view .layer,.step.in-view:before,.contact-frame:before,.is-typing:after,.lj-note.hot.ring svg{animation:none!important}
+      .motion-toggle,.svc-scene .pk,.hero-pulses{display:none}
+    }
   </style>
 </head>
 <body>
@@ -785,10 +924,12 @@
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas class="hero-net" id="hero-net" aria-hidden="true"></canvas>
+      <button type="button" class="motion-toggle" id="motion-toggle" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pause motion</span></button>
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="hero-hello"><span class="dot" aria-hidden="true"></span><span>Hi, I'm <b>Kaleem</b> — AI Automation Engineer</span></p>
-          <h1 id="hero-title">AI agents that never <em>miss a lead.</em></h1>
+          <h1 id="hero-title"><span class="w" style="--i:0">AI</span> <span class="w" style="--i:1">agents</span> <span class="w" style="--i:2">that</span> <span class="w" style="--i:3">never</span> <span class="w" style="--i:4"><em>miss a lead.</em></span></h1>
           <p class="hero-description"><strong>AI assistants that reply to your customers in seconds, qualify them, and log everything — 24/7.</strong> Plus custom AI agents and automations that take repetitive work off your plate.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary contact-action" data-contact="whatsapp">Message me on WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
@@ -821,19 +962,42 @@
       <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> Answers from your own data</div>
       <div class="value-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 6"/></svg> Deployed &amp; maintained for you</div>
     </div></div>
+    <!-- ===== LEAD JOURNEY — interactive example. Edit the three sample leads in LEADS near the end of the script. ===== -->
+    <section class="section journey-section" id="lead-journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-intro reveal"><div><span class="section-kicker">See it work</span><h2 id="journey-title">Follow one lead,<br><span style="color:var(--green)">start to finish.</span></h2></div><p>This is the path a message takes through the AI Lead Responder. Pick a lead and watch what happens to it.</p></div>
+        <div class="lj-pick" role="group" aria-label="Choose an example lead"><span>Send a lead that is</span><button type="button" class="lj-chip" data-lead="hot" aria-pressed="true">Ready to move</button><button type="button" class="lj-chip" data-lead="warm" aria-pressed="false">Planning ahead</button><button type="button" class="lj-chip" data-lead="cold" aria-pressed="false">Just browsing</button></div>
+        <div class="lj-board" id="lj-board">
+          <div class="lj-track"><ol class="lj-rail" aria-label="Steps">
+            <li class="lj-node on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5a8.5 8.5 0 1 1 15.1-5Z"/></svg></i>Message</li>
+            <li class="lj-node on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9.5 12h.01M14.5 12h.01M9 16h6M2 12h3M19 12h3"/></svg></i>AI agent</li>
+            <li class="lj-node on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></svg></i>Score</li>
+            <li class="lj-node on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></i>Sheet</li>
+            <li class="lj-node on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg></i>Alert</li>
+          </ol><span class="lj-fill" aria-hidden="true"></span><span class="lj-packet pk" aria-hidden="true"></span></div>
+          <div class="lj-panels">
+            <div class="lj-panel"><h3>WhatsApp chat</h3><div class="lj-chat"><p class="lj-in"><span id="lj-typed">Hi! I need a 2-bed in Marina, around 120k a year, moving next month.</span><span class="lj-rest" id="lj-rest" aria-hidden="true"></span></p><p class="lj-out" id="lj-reply">Great choice! I have your details, and an agent will message you shortly.</p></div></div>
+            <div class="lj-panel"><h3>What the AI understood</h3><dl class="lj-fields"><div><dt>Looking to</dt><dd>Rent</dd></div><div><dt>Area</dt><dd>Dubai Marina</dd></div><div><dt>Budget</dt><dd>120k AED a year</dd></div><div><dt>Timeline</dt><dd>Next month</dd></div></dl><div class="lj-meter"><span data-k="cold">COLD</span><span data-k="warm">WARM</span><span data-k="hot" class="hit">HOT</span></div><p class="lj-why" id="lj-why">Clear budget, area and move date.</p></div>
+            <div class="lj-panel"><h3>What your team gets</h3><table class="lj-sheet"><thead><tr><th scope="col">Area</th><th scope="col">Timeline</th><th scope="col">Score</th></tr></thead><tbody><tr class="lj-row"><td>Dubai Marina</td><td>Next month</td><td>HOT</td></tr></tbody></table><div class="lj-note hot" id="lj-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></svg><div><strong>Agent alerted</strong><span>Call this lead now.</span></div></div></div>
+          </div>
+        </div>
+        <p class="lj-foot">Example leads, shown to explain the flow. <a class="service-link" style="display:inline;min-height:0" href="#project-lead">See the real project</a></p>
+        <p class="sr-only" role="status" id="lj-status"></p>
+      </div>
+    </section>
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-intro reveal"><div><span class="section-kicker">01 / WHAT I DO</span><h2 id="services-title">Automation that<br>means <span style="color:var(--green)">business.</span></h2></div><p>Practical AI solutions built around real business problems — more conversations handled, fewer manual steps, and better-connected tools.</p></div>
         <div class="service-groups">
           <div class="service-group">
             <div class="group-head reveal"><span class="group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Win more customers</span><p>Reply faster, answer better, never miss a lead.</p></div>
-  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5a8.5 8.5 0 1 1 15.1-5Z"/><path d="M8 10h8M8 14h5"/></svg></span><span class="service-number">01 / 04</span></div><h3>WhatsApp &amp; Chat AI Assistants</h3><p>AI bots that reply to leads 24/7, ask the right questions, qualify prospects, book calls, and smoothly hand conversations to a human when needed.</p><a class="service-link" href="#project-lead">See it in the AI Lead Responder <span aria-hidden="true">→</span></a></article>
-  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="14" height="14" rx="3"/><path d="M12 2v4M9 12h.01M15 12h.01M8 16h8M2 11h3M19 11h3"/></svg></span><span class="service-number">02 / 04</span></div><h3>Custom AI Agents &amp; RAG Systems</h3><p>Build AI that can answer using your own documents, property listings, and FAQs — with LangGraph orchestration, embeddings, and vector search.</p><a class="service-link" href="#project-kaleemgpt">See it in KaleemGPT <span aria-hidden="true">→</span></a></article>
+  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5a8.5 8.5 0 1 1 15.1-5Z"/><path d="M8 10h8M8 14h5"/></svg></span><span class="service-number">01 / 04</span></div><svg class="svc-scene sc1" viewBox="0 0 360 120" aria-hidden="true"><g class="b1"><rect class="nd" x="16" y="12" width="150" height="26" rx="13"/><path class="ic" d="M30 25h92" opacity=".7"/></g><g class="b2"><rect x="194" y="34" width="150" height="26" rx="13" fill="#c9f7de"/><path d="M208 47h112" stroke="#0b6b45" stroke-width="2" stroke-linecap="round"/></g><g class="b3"><rect class="nd" x="16" y="66" width="112" height="26" rx="13"/><path class="ic" d="M30 79h62" opacity=".7"/></g><g class="b4"><rect x="212" y="76" width="132" height="32" rx="10" fill="#ffc93c"/><path d="m224 92 5 5 9-10" fill="none" stroke="#2c2100" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="246" y="97" fill="#2c2100">Call booked</text></g></svg><h3>WhatsApp &amp; Chat AI Assistants</h3><p>AI bots that reply to leads 24/7, ask the right questions, qualify prospects, book calls, and smoothly hand conversations to a human when needed.</p><a class="service-link" href="#project-lead">See it in the AI Lead Responder <span aria-hidden="true">→</span></a></article>
+  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="14" height="14" rx="3"/><path d="M12 2v4M9 12h.01M15 12h.01M8 16h8M2 11h3M19 11h3"/></svg></span><span class="service-number">02 / 04</span></div><svg class="svc-scene sc2" viewBox="0 0 360 120" aria-hidden="true"><path class="ln" d="M98 60H156M204 60H238"/><rect class="nd" x="34" y="14" width="64" height="84" rx="7" opacity=".55"/><rect class="nd" x="24" y="20" width="64" height="84" rx="7"/><g fill="rgba(150,255,205,.3)"><rect x="34" y="32" width="44" height="5" rx="2.5"/><rect x="34" y="44" width="36" height="5" rx="2.5"/><rect x="34" y="70" width="40" height="5" rx="2.5"/><rect x="34" y="84" width="30" height="5" rx="2.5"/></g><rect class="hit" x="34" y="56" width="44" height="7" rx="3.5" fill="#c8ff4d"/><rect class="scan pk" x="20" y="60" width="72" height="2.5" rx="1"/><circle class="pk" r="4"><animateMotion dur="2.5s" repeatCount="indefinite" path="M98 60H238"/></circle><circle class="nd" cx="180" cy="60" r="24"/><path class="ic" d="M170 54h20a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-20a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3ZM180 48v6M175 61h.01M185 61h.01"/><g class="ans"><path d="M250 32h82a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-82a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10Z" fill="#c9f7de"/><path d="M254 48h70M254 60h58" stroke="#0b6b45" stroke-width="2.4" stroke-linecap="round"/><rect x="254" y="70" width="34" height="8" rx="4" fill="#3fae7e"/></g></svg><h3>Custom AI Agents &amp; RAG Systems</h3><p>Build AI that can answer using your own documents, property listings, and FAQs — with LangGraph orchestration, embeddings, and vector search.</p><a class="service-link" href="#project-kaleemgpt">See it in KaleemGPT <span aria-hidden="true">→</span></a></article>
           </div>
           <div class="service-group">
             <div class="group-head reveal"><span class="group-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Save hours every week</span><p>Automate the busywork and keep it running.</p></div>
-  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="7" height="8" rx="2"/><rect x="15" y="2" width="7" height="8" rx="2"/><rect x="15" y="14" width="7" height="8" rx="2"/><path d="M9 12h3V6h3M12 12v6h3"/></svg></span><span class="service-number">03 / 04</span></div><h3>Business Workflow Automation</h3><p>Connect your CRM, Google Sheets, email, forms, and WhatsApp so repetitive tasks run automatically and important information stays in sync.</p><a class="service-link" href="#project-classroom">See it in the Classroom Checker <span aria-hidden="true">→</span></a></article>
-  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v12l8 4 8-4V6l-8-4Z"/><path d="m4 6 8 4 8-4M12 10v12"/></svg></span><span class="service-number">04 / 04</span></div><h3>AI Integration &amp; Deployment</h3><p>Take an idea into production with FastAPI, Docker, AWS EC2, integrations, and ongoing monitoring and maintenance.</p><a class="service-link" href="#how-i-work">See how I work <span aria-hidden="true">→</span></a></article>
+  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="7" height="8" rx="2"/><rect x="15" y="2" width="7" height="8" rx="2"/><rect x="15" y="14" width="7" height="8" rx="2"/><path d="M9 12h3V6h3M12 12v6h3"/></svg></span><span class="service-number">03 / 04</span></div><svg class="svc-scene sc3" viewBox="0 0 360 120" aria-hidden="true"><path class="ln" d="M44 24C110 24 110 60 180 60M44 96C110 96 110 60 180 60M180 60C250 60 250 24 316 24M180 60C250 60 250 96 316 96M44 60H316"/><circle class="pk" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M44 24C110 24 110 60 180 60C250 60 250 96 316 96"/></circle><circle class="pk" r="4"><animateMotion dur="3.2s" begin="-1.1s" repeatCount="indefinite" path="M44 96C110 96 110 60 180 60C250 60 250 24 316 24"/></circle><circle class="pk" r="4"><animateMotion dur="2.9s" begin="-2s" repeatCount="indefinite" path="M44 60H316"/></circle><g><circle class="nd" cx="44" cy="24" r="15"/><path class="ic" d="M37 19h14v10H37zM37 19l7 6 7-6"/><circle class="nd" cx="44" cy="60" r="15"/><path class="ic" d="M38 53h12v14H38zM41 58h6M41 62h4"/><circle class="nd" cx="44" cy="96" r="15"/><path class="ic" d="M51 95.500a7 6.500 0 0 1-10 5.600l-4 1.400 1.300-3.600a7 6.500 0 1 1 12.700-3.400Z"/><rect x="154" y="34" width="52" height="52" rx="15" fill="#12694a" stroke="#3CF2A6" stroke-width="1.8"/><path d="M183 44 170 62h10l-2 14 13-18h-10l2-14Z" fill="#c8ff4d"/><circle class="nd" cx="316" cy="24" r="15"/><path class="ic" d="M309 18h14v12h-14zM309 24h14M314 18v12"/><circle class="nd" cx="316" cy="60" r="15"/><path class="ic" d="M319 56a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM310 67c1-4 11-4 12 0"/><circle class="nd" cx="316" cy="96" r="15"/><path class="ic" d="M312 94a4 4 0 1 1 8 0c0 4 1.500 5 1.500 5h-11s1.500-1 1.500-5M315 102h2"/></g></svg><h3>Business Workflow Automation</h3><p>Connect your CRM, Google Sheets, email, forms, and WhatsApp so repetitive tasks run automatically and important information stays in sync.</p><a class="service-link" href="#project-classroom">See it in the Classroom Checker <span aria-hidden="true">→</span></a></article>
+  <article class="service-card reveal"><div class="service-header"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v12l8 4 8-4V6l-8-4Z"/><path d="m4 6 8 4 8-4M12 10v12"/></svg></span><span class="service-number">04 / 04</span></div><svg class="svc-scene sc4" viewBox="0 0 360 120" aria-hidden="true"><path class="ln" d="M50 52H310"/><path class="bar" d="M50 52H310" stroke="#3CF2A6" stroke-width="3" fill="none"/><circle class="nd st s1" cx="50" cy="52" r="23"/><path class="ic" d="m45 46-6 6 6 6M55 46l6 6-6 6"/><circle class="nd st s2" cx="136" cy="52" r="23"/><path class="ic" d="m127 53 6 6 12-13"/><circle class="nd st s3" cx="224" cy="52" r="23"/><path class="ic" d="M224 41l-10 5v12l10 5 10-5V46ZM214 46l10 5 10-5M224 51v12"/><circle class="nd st s4" cx="310" cy="52" r="23"/><path class="ic" d="M300 43h20v7h-20zM300 54h20v7h-20zM304 46.500h.01M304 57.500h.01"/><g fill="#b5dcc9" text-anchor="middle"><text x="50" y="98">Code</text><text x="136" y="98">Test</text><text x="224" y="98">Package</text></g><g class="live"><circle cx="293" cy="94" r="4" fill="#c8ff4d"/><text x="302" y="98" fill="#c8ff4d">Live</text></g></svg><h3>AI Integration &amp; Deployment</h3><p>Take an idea into production with FastAPI, Docker, AWS EC2, integrations, and ongoing monitoring and maintenance.</p><a class="service-link" href="#how-i-work">See how I work <span aria-hidden="true">→</span></a></article>
           </div>
         </div>
         </div>
@@ -1406,6 +1570,171 @@
     document.querySelectorAll('.stack-tab').forEach(t => t.setAttribute('aria-pressed',String(t===tab)));
     document.querySelectorAll('.stack-card').forEach(card => card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter));
   }));
+
+  // ═══════════════════════════════════════════════════════════════════════
+  //  MOTION — hero chat, moving workflow network, lead journey, service
+  //  graphics. Everything stops when it is off screen, when the visitor
+  //  presses "Pause motion", or when their device asks for reduced motion.
+  // ═══════════════════════════════════════════════════════════════════════
+  (function motion(){
+    const root = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false; try { paused = localStorage.getItem('motion') === 'off'; } catch (e) {}
+    const isOn = () => !paused && !reduced.matches;
+    const scenes = [];
+    // run start() only while the element is visible and motion is allowed; otherwise stop()
+    function scene(el, start, stop){
+      const s = { el, seen: false, live: false, update(){ const want = isOn() && s.seen && !document.hidden; if (want === s.live) return; s.live = want; want ? start() : stop(); } };
+      scenes.push(s);
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { s.seen = es[es.length - 1].isIntersecting; s.update(); }, { threshold: .15 }).observe(el);
+    }
+    const updateAll = () => { root.classList.toggle('motion-off', !isOn()); scenes.forEach(s => s.update()); };
+    document.addEventListener('visibilitychange', updateAll);
+    reduced.addEventListener('change', updateAll);
+
+    // a cancellable timeline: later runs and stop() end earlier ones
+    function timeline(){
+      let id = 0;
+      return { cancel(){ id++; }, start(fn){ const mine = ++id; const wait = ms => new Promise((ok, no) => setTimeout(() => mine === id ? ok() : no(timeline), ms)); fn(wait).catch(e => { if (e !== timeline) throw e; }); } };
+    }
+
+    // --- pause button ---
+    const toggle = document.getElementById('motion-toggle');
+    if (toggle) {
+      const label = () => { toggle.querySelector('span').textContent = paused ? 'Play motion' : 'Pause motion'; toggle.querySelector('path').setAttribute('d', paused ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'); };
+      toggle.addEventListener('click', () => { paused = !paused; try { localStorage.setItem('motion', paused ? 'off' : 'on'); } catch (e) {} label(); updateAll(); });
+      toggle.hidden = false; label();
+    }
+
+    // --- hero chat ---
+    const chat = document.querySelector('.hero-chat');
+    if (chat) {
+      const msgs = [...chat.querySelectorAll('.hc-msg')], alertBox = chat.querySelector('.hc-alert'), tl = timeline();
+      const showAll = () => [...msgs, alertBox].forEach(m => m.classList.remove('wait', 'is-typing'));
+      scene(chat, () => tl.start(async wait => {
+        while (true) {
+          msgs.forEach(m => m.classList.add('wait')); alertBox.classList.add('wait');
+          await wait(700);
+          for (const m of msgs) {
+            const bot = m.classList.contains('out');
+            if (bot) m.classList.add('is-typing');
+            m.classList.remove('wait');
+            if (bot) { await wait(1000); m.classList.remove('is-typing'); }
+            await wait(bot ? 1000 : 900);
+          }
+          alertBox.classList.remove('wait');
+          await wait(6000);
+        }
+      }), () => { tl.cancel(); showAll(); });
+    }
+
+    // --- hero background: a workflow network with messages travelling through it ---
+    // The network is drawn once. Only the small pulses move, which keeps it smooth on slow phones.
+    const net = document.getElementById('hero-net'), hero = document.getElementById('home');
+    if (net && net.getContext) {
+      const ctx = net.getContext('2d'), layer = document.createElement('div'); layer.className = 'hero-pulses pk'; layer.setAttribute('aria-hidden', 'true'); net.after(layer);
+      let W = 0, H = 0, edges = [], pulses = [], raf = 0, last = 0;
+      const fade = x => .4 + .6 * Math.min(1, x / (W * .6 || 1)); // quieter behind the headline
+      const at = (e, t) => { const m = (e.a.x + e.b.x) / 2, u = 1 - t; return [u*u*u*e.a.x + 3*u*u*t*m + 3*u*t*t*m + t*t*t*e.b.x, u*u*u*e.a.y + 3*u*u*t*e.a.y + 3*u*t*t*e.b.y + t*t*t*e.b.y]; };
+      function layout(){
+        const r = hero.getBoundingClientRect(); if (!r.width || (r.width === W && r.height === H)) return;
+        const d = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
+        net.width = Math.round(W * d); net.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineWidth = 1.2;
+        const cols = Math.max(3, Math.round(W / 210)), rows = Math.max(3, Math.round(H / 170)), nodes = []; edges = [];
+        for (let c = 0; c <= cols; c++) for (let q = 0; q < rows; q++) nodes.push({ c, q, x: W * c / cols + Math.sin(c * 7.3 + q * 3.1) * 34, y: H * (q + .5) / rows + Math.cos(c * 4.7 + q * 5.9) * 36 });
+        nodes.forEach(a => { if (a.c === cols) return; const next = nodes.filter(b => b.c === a.c + 1).sort((m, n) => Math.abs(m.y - a.y) - Math.abs(n.y - a.y)); edges.push({ a, b: next[0] }); if ((a.c + a.q) % 2 === 0 && next[1]) edges.push({ a, b: next[1] }); });
+        edges.forEach(e => { const m = (e.a.x + e.b.x) / 2; ctx.strokeStyle = `rgba(110,240,180,${.14 * fade(e.b.x)})`; ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.bezierCurveTo(m, e.a.y, m, e.b.y, e.b.x, e.b.y); ctx.stroke(); });
+        nodes.forEach(n => { ctx.fillStyle = `rgba(110,240,180,${.32 * fade(n.x)})`; ctx.beginPath(); ctx.arc(n.x, n.y, 3, 0, 7); ctx.fill(); });
+        layer.replaceChildren(); pulses = Array.from({ length: Math.min(10, Math.max(4, Math.round(W / 130))) }, (_, i) => ({ el: layer.appendChild(document.createElement('i')), e: edges[(i * 5) % edges.length], t: (i * .37) % 1, v: .22 + (i % 4) * .06 }));
+        pulses.forEach(place);
+      }
+      function place(p){
+        const [x, y] = at(p.e, p.t), [x2, y2] = at(p.e, Math.min(1, p.t + .02)), [x0, y0] = at(p.e, Math.max(0, p.t - .02));
+        p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.atan2(y2 - y0, x2 - x0).toFixed(3)}rad)`;
+        p.el.style.opacity = (fade(x) * Math.min(1, p.t * 8, (1 - p.t) * 8 + .3)).toFixed(2);
+      }
+      function draw(now){
+        raf = requestAnimationFrame(draw);
+        const dt = Math.min(.08, (now - last) / 1000 || 0); last = now;
+        pulses.forEach(p => {
+          p.t += dt * p.v;
+          if (p.t >= 1) { const out = edges.filter(e => e.a === p.e.b); p.e = out.length ? out[Math.floor(Math.random() * out.length)] : edges[Math.floor(Math.random() * Math.min(6, edges.length))]; p.t = 0; }
+          place(p);
+        });
+      }
+      if ('ResizeObserver' in window) new ResizeObserver(layout).observe(hero); else window.addEventListener('resize', layout);
+      layout();
+      scene(hero, () => { last = performance.now(); raf = requestAnimationFrame(draw); }, () => cancelAnimationFrame(raf));
+    }
+
+    // --- lead journey ---
+    const LEADS = {
+      hot:  { msg: 'Hi! I need a 2-bed in Marina, around 120k a year, moving next month.', reply: 'Great choice! I have your details, and an agent will message you shortly.', fields: ['Rent', 'Dubai Marina', '120k AED a year', 'Next month'], why: 'Clear budget, area and move date.', note: ['Agent alerted', 'Call this lead now.'] },
+      warm: { msg: 'Looking to buy in JVC, maybe 1.2M. Probably in 4 or 5 months.', reply: 'Thanks! I have noted that. Would you like options in JVC as they come up?', fields: ['Buy', 'JVC', '1.2M AED', '4 to 5 months'], why: 'Clear need, but not moving yet.', note: ['Saved for follow-up', 'No rush, so no alert is sent.'] },
+      cold: { msg: 'Just checking prices for now, no rush.', reply: 'No problem! Which area are you curious about?', fields: ['Not decided', 'Not shared', 'Not shared', 'No date'], why: 'No area, budget or move date yet.', note: ['Saved to the sheet', 'Your agent is not disturbed.'] }
+    };
+    const board = document.getElementById('lj-board');
+    if (board) {
+      const $ = id => document.getElementById(id), all = q => [...board.querySelectorAll(q)];
+      const track = board.querySelector('.lj-track'), rail = all('.lj-node'), panels = all('.lj-panel'), dds = all('dd'), meter = all('.lj-meter span'), row = board.querySelector('.lj-row'), note = $('lj-note');
+      const typed = $('lj-typed'), rest = $('lj-rest'), reply = $('lj-reply'), why = $('lj-why'), chips = [...document.querySelectorAll('.lj-chip')], order = ['hot', 'warm', 'cold'], tl = timeline();
+      let cur = 'hot', picked = false;
+      const panelOf = [0, 0, 1, 2, 2];
+      function step(i, end){
+        track.style.setProperty('--s', i);
+        rail.forEach((n, k) => { const skip = k === 4 && cur !== 'hot'; n.classList.toggle('skip', skip); n.classList.toggle('on', k <= i && !skip); n.classList.toggle('now', k === i && !end && !skip); });
+        panels.forEach((p, k) => p.classList.toggle('now', !end && k === panelOf[i]));
+      }
+      function fill(key){
+        const d = LEADS[key]; cur = key;
+        chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.lead === key)));
+        typed.textContent = d.msg; rest.textContent = ''; reply.textContent = d.reply;
+        dds.forEach((e, i) => e.textContent = d.fields[i]); why.textContent = d.why;
+        [d.fields[1], d.fields[3], key.toUpperCase()].forEach((t, i) => row.cells[i].textContent = t);
+        note.querySelector('strong').textContent = d.note[0]; note.querySelector('span').textContent = d.note[1]; note.classList.toggle('hot', key === 'hot');
+      }
+      const hide = on => { [reply, why, row, note, ...dds].forEach(e => e.classList.toggle('lj-off', on)); };
+      const score = on => meter.forEach(m => m.classList.toggle('hit', on && m.dataset.k === cur));
+      function finish(){ hide(false); score(true); reply.classList.remove('is-typing'); note.classList.remove('ring'); typed.textContent = LEADS[cur].msg; rest.textContent = ''; step(cur === 'hot' ? 4 : 3, true); }
+      async function play(wait){
+        while (true) {
+          const d = LEADS[cur]; fill(cur); hide(true); score(false); note.classList.remove('ring'); step(0);
+          typed.textContent = ''; rest.textContent = d.msg; await wait(500);
+          for (let i = 2; i <= d.msg.length + 1; i += 2) { typed.textContent = d.msg.slice(0, i); rest.textContent = d.msg.slice(i); await wait(38); }
+          await wait(450); step(1); await wait(700);
+          reply.classList.add('is-typing'); reply.classList.remove('lj-off'); await wait(1100); reply.classList.remove('is-typing'); await wait(700);
+          step(2); await wait(500);
+          for (const e of dds) { e.classList.remove('lj-off'); await wait(330); }
+          await wait(250); score(true); why.classList.remove('lj-off'); await wait(1100);
+          step(3); await wait(750); row.classList.remove('lj-off'); await wait(900);
+          if (cur === 'hot') { step(4); await wait(700); note.classList.add('ring'); }
+          note.classList.remove('lj-off'); await wait(cur === 'hot' ? 1600 : 900); step(cur === 'hot' ? 4 : 3, true);
+          if (picked) return;
+          await wait(4500); cur = order[(order.indexOf(cur) + 1) % 3];
+        }
+      }
+      scene(board, () => tl.start(play), () => { tl.cancel(); fill(cur); finish(); });
+      chips.forEach(c => c.addEventListener('click', () => {
+        picked = true; tl.cancel(); fill(c.dataset.lead);
+        const d = LEADS[cur]; $('lj-status').textContent = `Example lead scored ${cur}. ${d.why} ${d.note.join('. ')}`;
+        if (isOn()) tl.start(play); else finish();
+      }));
+    }
+
+    // --- service graphics ---
+    document.querySelectorAll('.svc-scene').forEach(svg => {
+      const stop = () => { svg.classList.add('idle'); if (svg.pauseAnimations) svg.pauseAnimations(); };
+      stop(); scene(svg, () => { svg.classList.remove('idle'); if (svg.unpauseAnimations) svg.unpauseAnimations(); }, stop);
+    });
+
+    // --- light that follows the cursor on cards ---
+    if (window.matchMedia('(hover: hover)').matches) document.querySelectorAll('.service-card,.trust-card,.stack-card').forEach(card => {
+      card.classList.add('glow');
+      card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); card.style.setProperty('--mx', e.clientX - r.left + 'px'); card.style.setProperty('--my', e.clientY - r.top + 'px'); });
+    });
+    document.querySelectorAll('.step').forEach((s, i) => s.style.setProperty('--n', i));
+    updateAll();
+  })();
 
   const PROJECTS = {
     kaleemgpt: {
