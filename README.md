@@ -44,8 +44,8 @@ WhatsApp is the main call-to-action (navbar, hero and contact section), so fill 
 
 ## Social preview image
 
-After publishing, open `index.html` and change both `images/og-image.png` references in the `<head>` to the full URL,
-e.g. `https://yourname.github.io/images/og-image.png` — LinkedIn and WhatsApp need the full URL to show the image.
+The preview image, canonical and `og:url` tags in the `<head>` use `https://kaleemzdk.github.io/Profolio/`.
+If you host the site at another address, update those URLs — LinkedIn and WhatsApp need full URLs to show the image.
 
 ## Publish (free)
 
@@ -56,9 +56,9 @@ e.g. `https://yourname.github.io/images/og-image.png` — LinkedIn and WhatsApp 
 ## Features
 
 - Animated hero showing how the AI Lead Responder handles a lead (respects reduced-motion settings)
-- Featured Cinephile case study (Problem → Solution → Result) plus two project cards
+- AI Lead Responder first, then Classroom Checker, KaleemGPT and a Cinephile case study
 - Project detail dialogs, tool-stack filters, accessible mobile menu
-- Photo slot with "Available for new projects" badge
+- Photo slot with "Available for new projects" badge (shows an example lead chat until `PHOTO` is set)
 - Services grouped by outcome: "Win more customers" and "Save hours every week"
 - "How I work" section: a layered diagram (your tools → automations → AI agents → optional app),
   "Your data stays yours" and "You work with me directly". Edit the four data promises in that section
